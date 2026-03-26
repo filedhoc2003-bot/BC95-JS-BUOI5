@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- link css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="max-w-[1440px] mx-auto">
+    <!-- Bài 1: Quản lí tuyển sinh -->
+    <main>
+      <h1 class="text-3xl text-center font-bold mb-5 mt-10">
+        Tính điểm tuyển sinh
+      </h1>
+      <section class="bg-gray-100 rounded-lg shadow-lg p-6">
+        <form id="formXetTuyen" class="space-y-4">
+          <!-- điểm chuẩn -->
+          <div>
+            <label class="block">Điểm Chuẩn</label>
+            <input
+              type="number"
+              id="diemChuan"
+              name="diemChuan1"
+              step="0.01"
+              class="w-full border rounded-sm px-3 py-2"
+              placeholder="Mời nhập điểm chuẩn"
+            />
+            <p id="erroDiemChuan" class="hidden text-red-400"></p>
+          </div>
+          <!-- nhập 3 điểm toán lý hóa -->
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block">Điểm Toán</label>
+              <input
+                type="number"
+                id="diemToan"
+                name="diemToan1"
+                step="0.01"
+                class="w-full border rounded-sm px-3 py-2"
+                placeholder="Mời nhập điểm toán"
+              />
+              <p id="erroDiemToan" class="hidden text-red-400"></p>
+            </div>
+            <div>
+              <label class="block">Điểm Lý</label>
+              <input
+                type="number"
+                id="diemLy"
+                name="diemLy1"
+                step="0.01"
+                class="w-full border rounded-sm px-3 py-2"
+                placeholder="Mời nhập điểm lý"
+              />
+              <p id="erroDiemLy" class="hidden text-red-400"></p>
+            </div>
+            <div>
+              <label class="block">Điểm Hóa</label>
+              <input
+                type="number"
+                id="diemHoa"
+                name="diemHoa1"
+                step="0.01"
+                class="w-full border rounded-sm px-3 py-2"
+                placeholder="Mời nhập điểm hóa"
+              />
+              <p id="erroDiemHoa" class="hidden text-red-400"></p>
+            </div>
+          </div>
+          <!-- chọn khu vực và đối tượng -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block">Khu Vực</label>
+              <select
+                name="khuVuc"
+                id="khuVuc"
+                class="w-full border rounded-sm px-3 py-2"
+                placeholder="Mời bạn chọn khu vực"
+              >
+                <option value="">Chọn khu vực</option>
+                <option value="A">Khu vực A</option>
+                <option value="B">Khu Vực B</option>
+                <option value="C">Khu Vực C</option>
+              </select>
+            </div>
+            <div>
+              <label class="block">Đối Tượng</label>
+              <select
+                name="doiTuong"
+                id="doiTuong"
+                class="w-full border rounded-sm px-3 py-2"
+                placeholder="Mời bạn chọn khu vực"
+              >
+                <option value="">Mời chọn đối tượng</option>
+                <option value="1">đối tượng 1</option>
+                <option value="2">đối tượng 2</option>
+                <option value="3">đối tượng 3</option>
+              </select>
+            </div>
+          </div>
+          <button
+            id="btn"
+            type="submit"
+            class="px-3 py-2 border rounded-full bg-blue-400"
+          >
+            Tính điểm xét tuyển
+          </button>
+        </form>
+      </section>
+    </main>
+    <!-- bài 2: tính tiền điện -->
+
+    <section>
+      <div>
+        <h1 class="text-3xl font-bold text-center pt-5">Tính Tiền Điện</h1>
+        <label>Họ Và Tên</label>
+        <input
+          id="ten"
+          placeholder="Mời bạn nhập Họ và Tên"
+          class="w-full border rounded-sm px-3 py-2"
+        />
+      </div>
+      <div>
+        <label>Số Kw</label>
+        <input
+          id="Kw"
+          placeholder="Mời bạn nhập số Kw"
+          class="w-full border rounded-sm px-3 py-2"
+        />
+      </div>
+      <div>
+        <button
+          class="border rounded-full bg-blue-400 px-3 py-2 mt-4"
+          onclick="tinhTien()"
+        >
+          Tính tiền điện
+        </button>
+      </div>
+
+      <p id="ketQua"></p>
+    </section>
+    <!--bài 3: tính tiền thuế -->
+    <section>
+      <h1 class="text-3xl font-bold text-center uppercase p-5">
+        tính tiền thuế thu nhập
+      </h1>
+      <div>
+        <label>Họ và Tên</label>
+        <input
+          id="ten1"
+          placeholder="Mời bạn nhập Họ và Tên"
+          class="w-full border rounded-sm px-3 py-2"
+        />
+      </div>
+      <div>
+        <label>Thu Nhập</label>
+        <input
+          id="thuNhap"
+          placeholder="mời bạn nhập thu nhập"
+          class="w-full border rounded-sm px-3 py-2"
+        />
+      </div>
+      <div>
+        <label>Số Người Phụ Thuộc</label>
+        <input
+          id="soNguoi"
+          placeholder="số người phụ thuộc"
+          class="w-full border rounded-sm px-3 py-2"
+        />
+      </div>
+      <div>
+        <button
+          class="bg-blue-400 border rounded-full px-3 py-2 mt-4"
+          onclick="tinhTienThue()"
+        >
+          Tính tiền thuế
+        </button>
+      </div>
+
+      <p id="ketQua1"></p>
+    </section>
+
+    <!-- Bài 4: Tính tiền cáp -->
+    <!-- nhập mã KH -->
+    <h1 class="text-3xl font-bold text-center">Tính Hóa Đơn Khách Hàng</h1>
+    <div class="bg-gray-100 items-center justify-between shadow-lg">
+      <div>
+        <label class="block">Mã Khách Hàng</label>
+        <input
+          type="number"
+          id="maKH"
+          placeholder="Mời bạn nhập mã"
+          class="px-8 py-2 border border-gray- 300 rounded-full w-full"
+        />
+      </div>
+      <!-- chọn loại KH -->
+      <div>
+        <label class="block">Loại Khách Hàng</label>
+        <select
+          name="loaiKH"
+          id="loaiKH"
+          class="px-4 py-2 border border-gray- 300 rounded-sm w-full"
+          onchange="xuLyHienAnSoKetNoi()"
+        >
+          <option value="">Loại Khách Hàng</option>
+          <option value="nhaDan">Nhà Dân</option>
+          <option value="doanhNghiep">Doanh Nghiệp</option>
+        </select>
+      </div>
+      <!-- Nhập số kênh cao cấp -->
+      <div>
+        <label class="block">Số kênh cao cấp</label>
+        <input
+          type="number"
+          id="soKenhCaoCap"
+          class="px-4 py-2 border border-gray- 300 rounded-sm w-full"
+          placeholder="Mời nhập số kênh"
+        />
+      </div>
+      <!-- Nhập số kết nối -->
+      <div id="divSoKetNoi" style="display: none">
+        <label class="block">Số kết nối</label>
+        <input
+          type="text"
+          name="soKetNoi"
+          id="soKetNoi"
+          class="py-2 px-4 border border-gray- 300 rounded-sm w-full"
+          value="0"
+          placeholder="Mời nhập số kết nối"
+        />
+      </div>
+      <button
+        class="px-3 py-2 border border-gray- 300 rounded-full bg-blue-400 mt-2"
+        onclick="tinhTienCap()"
+      >
+        Tính Hóa Đơn 1
+      </button>
+      <div id="kq"></div>
+    </div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
